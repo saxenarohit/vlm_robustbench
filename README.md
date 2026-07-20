@@ -2,7 +2,7 @@
 
 Code for the ICML 2026 paper **"VLM-RobustBench: A Comprehensive Benchmark for Robustness of Vision-Language Models"**.
 
-[Rohit Saxena](mailto:rohitsaxena.uoe@gmail.com)¹, Alessandro Suglia¹, Pasquale Minervini¹·²
+[Rohit Saxena](mailto:rohit.saxena@ed.ac.uk)¹, Alessandro Suglia¹, Pasquale Minervini¹·²
 ¹University of Edinburgh, ²Miniml.AI
 
 📄 [ICML 2026 poster page](https://icml.cc/virtual/2026/poster/64996)
