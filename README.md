@@ -2,9 +2,6 @@
 
 Code for the ICML 2026 paper **"VLM-RobustBench: A Comprehensive Benchmark for Robustness of Vision-Language Models"**.
 
-[Rohit Saxena](mailto:rohit.saxena@ed.ac.uk)¹, Alessandro Suglia¹, Pasquale Minervini¹·²
-¹University of Edinburgh, ²Miniml.AI
-
 📄 [ICML 2026](https://icml.cc/virtual/2026/poster/64996)
 
 VLM-RobustBench evaluates 15 vision-language models from five families (4B–235B parameters, including proprietary GPT-5.4-mini) under 49 augmentation types at graded severities — 133 corrupted settings per model–dataset pair on MMBench and MMMU-Pro. Key findings: current VLMs are **semantically strong but spatially fragile**, and **visual severity is a weak predictor of model difficulty**.
