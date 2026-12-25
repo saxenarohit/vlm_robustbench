@@ -81,6 +81,10 @@ SEVERITY_PARAMS = {
     'color_jitter': [0.1, 0.2, 0.3, 0.4, 0.5],  # Brightness/contrast/saturation jitter range
 }
 
+# Hue jitter range (degrees) for color_jitter at severity 1-5; it scales with severity like the
+# brightness/contrast/saturation range above
+COLOR_JITTER_HUE = [3.0, 6.0, 9.0, 12.0, 15.0]
+
 # Mapping of augmentation name to parameter name
 PARAM_NAMES = {
     # Blur
@@ -165,6 +169,11 @@ def get_aug_params(aug_name: str, severity: int) -> dict:
     """Get full parameter dict for an augmentation at given severity."""
     if aug_name in BINARY_AUGMENTATIONS:
         return {}
+    if aug_name == 'color_jitter':
+        # One range for brightness, contrast and saturation, plus a hue range, all set by severity
+        jitter = get_severity_param(aug_name, severity)
+        return {'brightness': jitter, 'contrast': jitter, 'saturation': jitter,
+                'hue': COLOR_JITTER_HUE[severity - 1], 'severity': severity}
     param_name = get_param_name(aug_name)
     param_value = get_severity_param(aug_name, severity)
     return {param_name: param_value, 'severity': severity}
@@ -368,15 +377,17 @@ def color_jitter(
     rng = random.Random(seed)
     ops = []
 
+    # lo/hi are bound as default arguments: a plain closure would read them when the op runs,
+    # after the last branch has overwritten them, so all three ops would use the same range
     if brightness > 0:
         lo, hi = max(0.0, 1.0 - brightness), 1.0 + brightness
-        ops.append(lambda im: adjust_brightness(im, rng.uniform(lo, hi)))
+        ops.append(lambda im, lo=lo, hi=hi: adjust_brightness(im, rng.uniform(lo, hi)))
     if contrast > 0:
         lo, hi = max(0.0, 1.0 - contrast), 1.0 + contrast
-        ops.append(lambda im: adjust_contrast(im, rng.uniform(lo, hi)))
+        ops.append(lambda im, lo=lo, hi=hi: adjust_contrast(im, rng.uniform(lo, hi)))
     if saturation > 0:
         lo, hi = max(0.0, 1.0 - saturation), 1.0 + saturation
-        ops.append(lambda im: adjust_saturation(im, rng.uniform(lo, hi)))
+        ops.append(lambda im, lo=lo, hi=hi: adjust_saturation(im, rng.uniform(lo, hi)))
     if hue > 0:
         ops.append(lambda im: hue_shift(im, rng.uniform(-hue, hue)))
 

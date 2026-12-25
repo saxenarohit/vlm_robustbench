@@ -76,7 +76,8 @@ AUG_FUNCTIONS = {
     'hue_shift': lambda img, **p: hue_shift(img, degrees=p['degrees']),
     'gamma': lambda img, **p: adjust_gamma(img, gamma=p['gamma']),
     'gamma_up': lambda img, **p: adjust_gamma(img, gamma=p['gamma']),
-    'color_jitter': lambda img, **p: color_jitter(img, brightness=p['range'], contrast=p['range'], saturation=p['range']),
+    'color_jitter': lambda img, **p: color_jitter(img, brightness=p['brightness'], contrast=p['contrast'],
+                                                  saturation=p['saturation'], hue=p['hue']),
     'random_occlusion': lambda img, **p: random_occlusion(img, ratio=p['ratio']),
     'grid_mask': lambda img, **p: grid_mask(img, ratio=p['ratio']),
     'center_occlusion': lambda img, **p: center_occlusion(img, ratio=p['ratio']),
@@ -106,8 +107,7 @@ def apply_augmentation(img, aug_name, severity=3):
 
     params = get_aug_params(aug_name, severity)
     params.pop('severity', None)
-    param_name = list(params.keys())[0]
-    return AUG_FUNCTIONS[aug_name](img, **{param_name: params[param_name]})
+    return AUG_FUNCTIONS[aug_name](img, **params)
 
 
 def list_augmentations():
